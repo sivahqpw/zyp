@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zyplsana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #120F1A;
+    --bg-deep: #0B0913;
+    --panel: #1C1729;
+    --panel-edge: #2A2340;
+    --accent: #FF8659;
+    --accent-soft: rgba(255,134,89,0.18);
+    --gold: #E8C468;
+    --text: #F4EFE8;
+    --text-dim: #A79BB8;
+    --text-faint: #675C7C;
+    --line: rgba(255,134,89,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    background: radial-gradient(circle at 50% 20%, #1A1526 0%, var(--bg) 45%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  header{
+    text-align:center;
+    padding: 56px 24px 8px;
+  }
+  .eyebrow{
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+  }
+
+  .brand-lockup{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap: nowrap;
+    gap:14px;
+    margin-bottom: 22px;
+  }
+  .brand-mark{
+    position:relative;
+    width: 26px;
+    height: 26px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #FFB088 0%, var(--accent) 45%, #B4471F 100%);
+    box-shadow: 0 0 14px 3px var(--accent-soft);
+    animation: breathe 5.5s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .brand-mark::before{
+    content:'';
+    position:absolute;
+    inset:-4px;
+    border-radius:50%;
+    border: 1.2px solid var(--line);
+    border-top-color: transparent;
+    border-left-color: transparent;
+    animation: spin 7s linear infinite;
+  }
+  .brand-mark::after{
+    content:'';
+    position:absolute;
+    top: 26%; left: 22%;
+    width: 32%; height: 32%;
+    border-radius:50%;
+    background: rgba(255,255,255,0.55);
+    filter: blur(0.8px);
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .brand-word{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+    background: linear-gradient(120deg, var(--text) 30%, var(--gold) 60%, var(--accent) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 4.2vw, 46px);
+    letter-spacing: -0.01em;
+    margin-top: 6px;
+    color: var(--text);
+  }
+  h1 em{
+    font-style: italic;
+    color: var(--accent);
+  }
+  .sub{
+    max-width: 480px;
+    margin: 14px auto 0;
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ===== HUB ===== */
+  .hub-wrap{
+    position: relative;
+    width: min(720px, 92vw);
+    aspect-ratio: 1 / 1;
+    margin: 60px auto 40px;
+  }
+  svg.lines{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    pointer-events:none;
+  }
+  svg.lines line{
+    stroke: var(--line);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 6;
+    animation: dash 14s linear infinite;
+  }
+  @keyframes dash{ to{ stroke-dashoffset: -200; } }
+
+  .orb{
+    position:absolute;
+    top:50%; left:50%;
+    width: 34%;
+    aspect-ratio: 1/1;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFB088 0%, var(--accent) 45%, #B4471F 100%);
+    box-shadow: 0 0 60px 10px var(--accent-soft), 0 0 120px 40px rgba(255,134,89,0.08);
+    animation: breathe 5.5s ease-in-out infinite;
+    display:flex; align-items:center; justify-content:center;
+    z-index: 2;
+  }
+  @keyframes breathe{
+    0%,100%{ transform: translate(-50%,-50%) scale(1); }
+    50%{ transform: translate(-50%,-50%) scale(1.055); }
+  }
+  .orb-core{
+    width: 46%; height:46%;
+    border-radius:50%;
+    background: rgba(18,15,26,0.35);
+    backdrop-filter: blur(2px);
+  }
+
+  .node{
+    position:absolute;
+    width: 132px;
+    transform: translate(-50%,-50%);
+    text-align:center;
+    z-index: 3;
+    cursor:pointer;
+    background:none;
+    border:none;
+    color: inherit;
+    font-family: inherit;
+  }
+  .node-dot{
+    width: 56px; height:56px;
+    margin: 0 auto 10px;
+    border-radius:50%;
+    background: var(--panel);
+    border: 1.5px solid var(--panel-edge);
+    display:flex; align-items:center; justify-content:center;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .node-dot svg{ width:22px; height:22px; stroke: var(--text-dim); transition: stroke 0.25s ease; }
+  .node:hover .node-dot, .node:focus-visible .node-dot{
+    border-color: var(--accent);
+    transform: scale(1.06);
+    box-shadow: 0 0 24px var(--accent-soft);
+  }
+  .node:hover .node-dot svg, .node:focus-visible .node-dot svg{ stroke: var(--accent); }
+  .node-label{ font-size: 14px; font-weight:600; color: var(--text); }
+  .node-status{ font-size: 12px; color: var(--text-faint); margin-top:2px; }
+  .node.done .node-dot{ border-color: var(--gold); background: rgba(232,196,104,0.1); }
+  .node.done .node-status{ color: var(--gold); }
+  .node.locked{ cursor: default; }
+  .node.locked .node-dot{ opacity: 0.45; }
+  .node.locked .node-label{ color: var(--text-faint); }
+  .node.locked:hover .node-dot{ transform:none; box-shadow:none; border-color: var(--panel-edge); }
+
+  .n1{ top: 6%; left: 50%; }
+  .n2{ top: 50%; left: 94%; }
+  .n3{ top: 94%; left: 50%; }
+  .n4{ top: 50%; left: 6%; }
+
+  /* ===== PANEL ===== */
+  .scrim{
+    position:fixed; inset:0;
+    background: rgba(11,9,19,0.68);
+    backdrop-filter: blur(3px);
+    opacity:0; pointer-events:none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+  }
+  .scrim.open{ opacity:1; pointer-events:auto; }
+
+  .panel{
+    position:fixed;
+    top:0; right:0;
+    height:100%;
+    width: min(560px, 100vw);
+    background: var(--bg);
+    border-left: 1px solid var(--panel-edge);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+    z-index: 11;
+    overflow-y: auto;
+    padding: 36px 32px 60px;
+  }
+  .panel.open{ transform: translateX(0); }
+
+  .panel-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    margin-bottom: 28px;
+  }
+  .panel-title{
+    font-family:'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+  }
+  .panel-hint{ color: var(--text-dim); font-size: 14px; margin-top:6px; max-width: 420px; line-height:1.55;}
+  .close-btn{
+    background:none; border: 1px solid var(--panel-edge); color: var(--text-dim);
+    width:36px; height:36px; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .close-btn:hover{ border-color: var(--accent); color: var(--accent); }
+
+  .persona-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  @media (max-width: 520px){ .persona-grid{ grid-template-columns: 1fr; } }
+
+  .persona-card{
+    background: var(--panel);
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align:left;
+    cursor:pointer;
+    color: inherit;
+    font-family: inherit;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .persona-card:hover, .persona-card:focus-visible{ border-color: var(--line); }
+  .persona-card.selected{ border-color: var(--accent); background: linear-gradient(160deg, rgba(255,134,89,0.10), var(--panel)); }
+
+  .persona-mark{
+    width: 38px; height:38px;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    background: rgba(255,134,89,0.10);
+    margin-bottom: 12px;
+  }
+  .persona-mark svg{ width:18px; height:18px; stroke: var(--accent); }
+
+  .persona-name{ font-family:'Fraunces', serif; font-size: 18px; font-weight:500; }
+  .persona-archetype{ font-size: 12px; color: var(--accent); text-transform: lowercase; margin-top:1px; }
+  .persona-desc{ font-size: 13px; color: var(--text-dim); line-height:1.5; margin-top: 10px; }
+  .persona-voice{ font-size: 12px; color: var(--text-faint); margin-top: 10px; font-style: italic; }
+  .persona-best{
+    display:inline-block; margin-top: 12px;
+    font-size: 11px; color: var(--text-dim);
+    border: 1px solid var(--panel-edge); border-radius: 999px;
+    padding: 4px 10px;
+  }
+
+  .panel-footer{
+    margin-top: 28px;
+    display:flex; justify-content:flex-end;
+  }
+  .continue-btn{
+    background: var(--accent);
+    color: #201207;
+    border:none;
+    font-family:'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 13px 26px;
+    border-radius: 10px;
+    cursor:pointer;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+  }
+  .continue-btn.active{ opacity: 1; pointer-events: auto; }
+  .continue-btn.active:hover{ transform: translateY(-1px); }
+
+  .locked-note{
+    color: var(--text-faint);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+
+  .field-group{ margin-top: 22px; }
+  .field-group label{
+    display:block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 7px;
+  }
+  .field-optional{ color: var(--text-faint); font-weight: 400; font-size: 12px; }
+  .field-group input, .field-group textarea{
+    width: 100%;
+    background: var(--panel);
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+    resize: vertical;
+  }
+  .field-group input::placeholder, .field-group textarea::placeholder{ color: var(--text-faint); }
+  .field-group input:focus, .field-group textarea:focus{
+    outline: none;
+    border-color: var(--accent);
+  }
+  .field-hint{ font-size: 12px; color: var(--text-faint); margin-top: 6px; line-height: 1.5; }
+
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 18px; }
+  .chip{
+    font-size: 12px;
+    color: var(--text-dim);
+    border: 1px solid var(--panel-edge);
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .chip strong{ color: var(--gold); font-weight: 600; }
+
+  .out-label{
+    font-size: 13px; font-weight:600; color: var(--text);
+    margin-top: 26px; margin-bottom: 8px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .copy-btn{
+    background: none;
+    border: 1px solid var(--panel-edge);
+    color: var(--text-dim);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .copy-btn:hover{ border-color: var(--accent); color: var(--accent); }
+  .copy-btn.copied{ border-color: var(--gold); color: var(--gold); }
+
+  .output-box{
+    width: 100%;
+    background: var(--bg-deep);
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 12px;
+    padding: 16px;
+    color: var(--text-dim);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.65;
+    max-height: 260px;
+    overflow-y: auto;
+    resize: vertical;
+    white-space: pre-wrap;
+  }
+
+  .talk-card-preview{
+    margin-top: 4px;
+    background: #FFFDF9;
+    border-radius: 18px;
+    overflow: hidden;
+    max-width: 300px;
+    box-shadow: 0 16px 34px -12px rgba(0,0,0,0.45);
+    border: 1px solid #F0E4D4;
+  }
+  .tc-header{
+    background: linear-gradient(135deg, #FF8659 0%, #E8622F 55%, #B4471F 100%);
+    padding: 26px 20px 22px;
+    text-align:center;
+    position: relative;
+  }
+  .tc-header::after{
+    content:'';
+    position:absolute; left:0; right:0; bottom:-1px;
+    height: 10px;
+    background: linear-gradient(90deg, #E8C468, #FF8659, #E8C468);
+  }
+  .tc-icon{
+    width:46px; height:46px; margin: 0 auto 10px;
+    border-radius:50%;
+    background: rgba(255,255,255,0.22);
+    border: 1.5px solid rgba(255,255,255,0.55);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tc-icon svg{ width:21px; height:21px; stroke:#ffffff; }
+  .tc-badge{ font-size:10px; letter-spacing:0.12em; color:rgba(255,255,255,0.85); text-transform:uppercase; font-weight:700; }
+  .tc-body{ padding: 22px 22px 26px; text-align:center; }
+  .tc-meet{ font-family:'Fraunces', serif; font-size: 22px; color: #2B1B10; }
+  .tc-sub{ font-size: 12px; color: #A9773F; margin-top: 4px; margin-bottom: 18px; font-weight:600; }
+  .tc-line{
+    font-size: 12.5px; color: #4A3A2A;
+    border-top: 1.5px dashed #EAD9BE;
+    padding-top: 16px;
+  }
+
+  @media print{
+    body > *:not(#print-card-root){ display:none !important; }
+    #print-card-root{ display:flex !important; align-items:center; justify-content:center; min-height:100vh; }
+    #print-card-root .talk-card-preview{ box-shadow:none; }
+    #print-card-root *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  footer{
+    text-align:center;
+    color: var(--text-faint);
+    font-size: 12px;
+    padding: 20px 24px 50px;
+  }
+
+  #plr-toggle{
+    position: fixed;
+    top: 16px; right: 16px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 1.5px solid var(--panel-edge);
+    color: var(--text-dim);
+    display:flex; align-items:center; justify-content:center;
+    cursor: pointer;
+    z-index: 50;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  #plr-toggle:hover{ border-color: var(--accent); color: var(--accent); }
+  #plr-toggle svg{ width:17px; height:17px; }
+
+  #plr-panel{
+    position: fixed;
+    top: 62px; right: 16px;
+    width: 280px;
+    background: var(--bg);
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 14px;
+    padding: 20px;
+    z-index: 50;
+    display: none;
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  }
+  #plr-panel.open{ display:block; }
+  #plr-panel .plr-title{
+    font-family:'Fraunces', serif;
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  #plr-panel .plr-note{
+    font-size: 11px;
+    color: var(--text-faint);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  #plr-panel .plr-field{ margin-bottom: 12px; }
+  #plr-panel .plr-field label{
+    font-size: 11px;
+    color: var(--text-dim);
+    display:block;
+    margin-bottom: 5px;
+  }
+  #plr-panel .plr-field input[type="text"]{
+    width:100%;
+    background: var(--panel);
+    border: 1.5px solid var(--panel-edge);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+  }
+  #plr-panel .plr-field input[type="color"]{
+    width:100%;
+    height: 34px;
+    border-radius: 8px;
+    border: 1.5px solid var(--panel-edge);
+    background: var(--panel);
+    cursor: pointer;
+    padding: 3px;
+  }
+  #plr-download-btn{
+    width:100%;
+    margin-top: 4px;
+    background: var(--accent);
+    color: #201207;
+    border:none;
+    font-family:'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 11px;
+    border-radius: 9px;
+    cursor:pointer;
+  }
+</style>
+</head>
+<body>
+
+<button id="plr-toggle" onclick="document.getElementById('plr-panel').classList.toggle('open')" aria-label="Rebrand settings">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
+</button>
+
+<div id="plr-panel">
+  <div class="plr-title">🎨 Rebrand This App</div>
+  <div class="plr-note">Change the name, tagline, and color, then download your own branded copy. This panel won't be in the file you download.</div>
+  <div class="plr-field">
+    <label for="plr-name">App name</label>
+    <input type="text" id="plr-name" value="Zyplsana">
+  </div>
+  <div class="plr-field">
+    <label for="plr-tagline">Tagline</label>
+    <input type="text" id="plr-tagline" value="Pick a rep, give it a job, and hand it your business. It walks out the other side ready to talk to your customers.">
+  </div>
+  <div class="plr-field">
+    <label for="plr-color">Accent color</label>
+    <input type="color" id="plr-color" value="#FF8659">
+  </div>
+  <button id="plr-download-btn" onclick="exportBrandedApp()">Download your branded app</button>
+</div>
+
+<header>
+  <div class="brand-lockup">
+    <div class="brand-word">Zyplsana</div>
+  </div>
+  <h1>Give your business an <em>AI voice</em></h1>
+  <p class="sub">Pick a rep, give it a job, and hand it your business. It walks out the other side ready to talk to your customers.</p>
+</header>
+
+<div class="hub-wrap">
+  <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+    <line x1="50" y1="50" x2="50" y2="6"></line>
+    <line x1="50" y1="50" x2="94" y2="50"></line>
+    <line x1="50" y1="50" x2="50" y2="94"></line>
+    <line x1="50" y1="50" x2="6" y2="50"></line>
+  </svg>
+
+  <div class="orb"><div class="orb-core"></div></div>
+
+  <button class="node n1" id="node-persona" onclick="openPanel('persona')">
+    <div class="node-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+    </div>
+    <div class="node-label">Persona</div>
+    <div class="node-status" id="status-persona">not chosen</div>
+  </button>
+
+  <button class="node n2" id="node-outcome" onclick="openPanel('outcome')">
+    <div class="node-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"></path></svg>
+    </div>
+    <div class="node-label">Job</div>
+    <div class="node-status" id="status-outcome">not chosen</div>
+  </button>
+
+  <button class="node n3" id="node-business" onclick="openPanel('business')">
+    <div class="node-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
+    </div>
+    <div class="node-label">Business</div>
+    <div class="node-status" id="status-business">not added</div>
+  </button>
+
+  <button class="node n4" id="node-generate" onclick="openPanel('generate')">
+    <div class="node-dot">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path></svg>
+    </div>
+    <div class="node-label">Activate</div>
+    <div class="node-status" id="status-generate">not built</div>
+  </button>
+</div>
+
+<footer>Zyplsana — pick a rep, give it a job, hand it your business, then activate it.</footer>
+
+<!-- ===== PERSONA PANEL ===== -->
+<div class="scrim" id="scrim" onclick="closePanel()"></div>
+
+<div class="panel" id="panel-persona">
+  <div class="panel-top">
+    <div>
+      <div class="panel-title">Choose your rep</div>
+      <div class="panel-hint">Each one talks differently. Pick the personality that fits how you'd want a customer greeted, not just a name.</div>
+    </div>
+    <button class="close-btn" onclick="closePanel()" aria-label="Close">✕</button>
+  </div>
+
+  <div class="persona-grid" id="persona-grid"></div>
+
+  <div class="panel-footer">
+    <button class="continue-btn" id="continue-btn" onclick="confirmPersona()">Confirm rep</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-outcome">
+  <div class="panel-top">
+    <div>
+      <div class="panel-title">Give it a job</div>
+      <div class="panel-hint">One job, chased the whole conversation. This is what every answer eventually steers toward.</div>
+    </div>
+    <button class="close-btn" onclick="closePanel()" aria-label="Close">✕</button>
+  </div>
+
+  <div class="persona-grid" id="outcome-grid"></div>
+
+  <div class="panel-footer">
+    <button class="continue-btn" id="continue-btn-outcome" onclick="confirmOutcome()">Confirm job</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-business">
+  <div class="panel-top">
+    <div>
+      <div class="panel-title">Hand it your business</div>
+      <div class="panel-hint">This is what the rep actually knows. It'll browse the site itself once it's live — this just points it in the right direction and fills in what a website can't say.</div>
+    </div>
+    <button class="close-btn" onclick="closePanel()" aria-label="Close">✕</button>
+  </div>
+
+  <div class="field-group">
+    <label for="biz-name">Business name</label>
+    <input type="text" id="biz-name" placeholder="e.g. Northside Auto Detailing" oninput="checkBusinessForm()">
+  </div>
+
+  <div class="field-group">
+    <label for="biz-url">Website URL</label>
+    <input type="text" id="biz-url" placeholder="e.g. northsidedetailing.com" oninput="checkBusinessForm()">
+    <div class="field-hint">The rep reads this itself once it's activated — no need to summarize the whole site here.</div>
+  </div>
+
+  <div class="field-group">
+    <label for="biz-what">What do you sell or do? <span class="field-optional">(optional, one short line)</span></label>
+    <input type="text" id="biz-what" placeholder="e.g. Mobile car detailing, homes and offices" oninput="checkBusinessForm()">
+    <div class="field-hint">Just a backup in case the rep can't read the site clearly. A few words is plenty — no need for full sentences.</div>
+  </div>
+
+  <div class="field-group">
+    <label for="biz-contact">Booking link or contact method</label>
+    <input type="text" id="biz-contact" placeholder="e.g. calendly.com/northside or (555) 010-2938" oninput="checkBusinessForm()">
+  </div>
+
+  <div class="field-group">
+    <label for="biz-tone">Anything the rep should never say or always mention <span class="field-optional">(optional)</span></label>
+    <textarea id="biz-tone" rows="2" placeholder="e.g. Never quote exact prices, always mention the satisfaction guarantee"></textarea>
+  </div>
+
+  <div class="panel-footer">
+    <button class="continue-btn" id="continue-btn-business" onclick="confirmBusiness()">Confirm business</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-generate">
+  <div class="panel-top">
+    <div>
+      <div class="panel-title">Bring it to life</div>
+      <div class="panel-hint">Everything from the first three chambers, assembled into one prompt. Paste it into a fresh ChatGPT conversation and start talking.</div>
+    </div>
+    <button class="close-btn" onclick="closePanel()" aria-label="Close">✕</button>
+  </div>
+
+  <div class="chip-row" id="gen-chips"></div>
+
+  <div id="gen-locked" class="locked-note" style="display:none; margin-top:20px;">Finish Persona, Job, and Business first — this chamber builds from all three.</div>
+
+  <div id="gen-ready" style="display:none;">
+    <div class="out-label">
+      Activation prompt
+      <button class="copy-btn" id="copy-prompt-btn" onclick="copyText('prompt-output', 'copy-prompt-btn')">Copy prompt</button>
+    </div>
+    <textarea class="output-box" id="prompt-output" readonly></textarea>
+
+    <div class="out-label" style="margin-top:24px;">Live preview — exactly what appears on the site</div>
+    <iframe id="widget-preview" style="width:100%;height:120px;border:1.5px solid var(--panel-edge);border-radius:12px;background:#fff;" title="Widget preview"></iframe>
+
+    <div class="out-label" style="margin-top:24px;">
+      Website embed code
+      <button class="copy-btn" id="copy-embed-btn" onclick="copyText('embed-output', 'copy-embed-btn')">Copy embed code</button>
+    </div>
+    <div class="field-hint" style="margin-top:0; margin-bottom:8px;">Paste this straight into the client's website (an HTML widget in Elementor, Wix, Squarespace, WordPress). It's the same widget shown in the preview above.</div>
+    <textarea class="output-box" id="embed-output" readonly></textarea>
+
+    <div class="out-label" style="margin-top:24px;">🎟️ Bonus: Storefront Talk Card</div>
+    <div class="field-hint" style="margin-top:0; margin-bottom:12px;">A print-ready card for the actual front door or counter — so the rep isn't hidden on a website, it's the first thing a walk-in customer sees.</div>
+
+    <div class="talk-card-preview" id="talk-card-preview">
+      <div class="tc-header">
+        <div class="tc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+        </div>
+        <div class="tc-badge">AI-Powered Rep</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-meet" id="tc-meet">Meet Callan</div>
+        <div class="tc-sub" id="tc-sub">Northside Detailing's AI Rep</div>
+        <div class="tc-line">💬 Ask us: "Can I talk to your AI rep?"</div>
+      </div>
+    </div>
+    <button class="copy-btn" style="margin-top:10px;" onclick="printTalkCard()">Print this card</button>
+  </div>
+</div>
+
+<div id="print-card-root" style="display:none;"></div>
+
+<script>
+  function hexToRgb(hex){
+    const clean = hex.replace('#', '');
+    const r = parseInt(clean.substring(0,2), 16);
+    const g = parseInt(clean.substring(2,4), 16);
+    const b = parseInt(clean.substring(4,6), 16);
+    return { r, g, b };
+  }
+
+  function applyBranding(){
+    const name = document.getElementById('plr-name').value.trim() || 'Zyplsana';
+    const tagline = document.getElementById('plr-tagline').value.trim();
+    const color = document.getElementById('plr-color').value;
+    const { r, g, b } = hexToRgb(color);
+
+    document.title = name;
+    document.querySelectorAll('.brand-word').forEach(el => { el.textContent = name; });
+    document.querySelectorAll('p.sub').forEach(el => { el.textContent = tagline; });
+
+    document.documentElement.style.setProperty('--accent', color);
+    document.documentElement.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.18)`);
+    document.documentElement.style.setProperty('--line', `rgba(${r},${g},${b},0.35)`);
+  }
+
+  ['plr-name','plr-tagline','plr-color'].forEach(id => {
+    document.getElementById(id).addEventListener('input', applyBranding);
+  });
+
+  function exportBrandedApp(){
+    const clone = document.documentElement.cloneNode(true);
+    const toggle = clone.querySelector('#plr-toggle');
+    const panel = clone.querySelector('#plr-panel');
+    if(toggle) toggle.remove();
+    if(panel) panel.remove();
+
+    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const filename = (document.getElementById('plr-name').value.trim() || 'zyplsana')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '.html';
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  const personas = [
+    {
+      id: 'callan',
+      name: 'Callan',
+      archetype: 'the closer',
+      desc: 'Direct and self-assured. Gets to the point fast and isn\'t afraid to ask for the booking.',
+      voice: 'Warm low register, brisk pace',
+      best: 'Best for: booking calls'
+    },
+    {
+      id: 'vela',
+      name: 'Vela',
+      archetype: 'the guide',
+      desc: 'Patient and thorough. Walks people through options before they decide anything.',
+      voice: 'Measured tone, unhurried',
+      best: 'Best for: qualifying buyers'
+    },
+    {
+      id: 'orin',
+      name: 'Orin',
+      archetype: 'the helper',
+      desc: 'Quick and cheerful. Answers the obvious question before it\'s even finished.',
+      voice: 'Light, upbeat, efficient',
+      best: 'Best for: support questions'
+    },
+    {
+      id: 'sable',
+      name: 'Sable',
+      archetype: 'the magnet',
+      desc: 'Draws people in with a story before ever mentioning the offer.',
+      voice: 'Smooth, expressive, unrushed',
+      best: 'Best for: capturing leads'
+    },
+    {
+      id: 'juno',
+      name: 'Juno',
+      archetype: 'the steady hand',
+      desc: 'Calm and reassuring. Built for higher-ticket conversations where trust matters most.',
+      voice: 'Soft, deliberate, grounded',
+      best: 'Best for: premium bookings'
+    },
+    {
+      id: 'rue',
+      name: 'Rue',
+      archetype: 'the spark',
+      desc: 'Casual and fast-moving. Talks like a sharp friend, not a script.',
+      voice: 'Bright, quick, informal',
+      best: 'Best for: younger audiences'
+    }
+  ];
+
+  let selectedPersona = null;
+
+  function renderPersonas(){
+    const grid = document.getElementById('persona-grid');
+    grid.innerHTML = personas.map(p => `
+      <button class="persona-card" data-id="${p.id}" onclick="selectPersona('${p.id}')">
+        <div class="persona-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle></svg>
+        </div>
+        <div class="persona-name">${p.name}</div>
+        <div class="persona-archetype">${p.archetype}</div>
+        <div class="persona-desc">${p.desc}</div>
+        <div class="persona-voice">${p.voice}</div>
+        <div class="persona-best">${p.best}</div>
+      </button>
+    `).join('');
+  }
+
+  function selectPersona(id){
+    selectedPersona = id;
+    document.querySelectorAll('.persona-card').forEach(el=>{
+      el.classList.toggle('selected', el.dataset.id === id);
+    });
+    document.getElementById('continue-btn').classList.add('active');
+  }
+
+  function confirmPersona(){
+    if(!selectedPersona) return;
+    const p = personas.find(x=>x.id===selectedPersona);
+    document.getElementById('status-persona').textContent = p.name;
+    document.getElementById('node-persona').classList.add('done');
+    closePanel();
+  }
+
+  const outcomes = [
+    {
+      id: 'book',
+      name: 'Book calls',
+      archetype: 'appointments',
+      desc: 'Treats every answer as a step toward getting a time on the calendar. Offers to book as soon as interest shows.',
+      voice: 'Presses gently, never pushy',
+      best: 'Best for: services people book ahead'
+    },
+    {
+      id: 'capture',
+      name: 'Capture leads',
+      archetype: 'lead capture',
+      desc: 'No live calendar needed. Gets a name and a way to follow up before the visitor leaves.',
+      voice: 'Curious first, asks for details second',
+      best: 'Best for: no live booking system yet'
+    },
+    {
+      id: 'qualify',
+      name: 'Qualify buyers',
+      archetype: 'pre-sale filter',
+      desc: 'Asks a few real questions to sort serious buyers from browsers before handing off to a human.',
+      voice: 'Consultative, a little probing',
+      best: 'Best for: higher-ticket offers'
+    },
+    {
+      id: 'support',
+      name: 'Answer questions',
+      archetype: 'front-line support',
+      desc: 'Sticks strictly to what it actually knows about the business. Hands off anything it doesn\'t.',
+      voice: 'Fast, accurate, no guessing',
+      best: 'Best for: reducing repeat questions'
+    }
+  ];
+
+  let selectedOutcome = null;
+
+  function renderOutcomes(){
+    const grid = document.getElementById('outcome-grid');
+    grid.innerHTML = outcomes.map(o => `
+      <button class="persona-card" data-id="${o.id}" onclick="selectOutcome('${o.id}')">
+        <div class="persona-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"></path></svg>
+        </div>
+        <div class="persona-name">${o.name}</div>
+        <div class="persona-archetype">${o.archetype}</div>
+        <div class="persona-desc">${o.desc}</div>
+        <div class="persona-voice">${o.voice}</div>
+        <div class="persona-best">${o.best}</div>
+      </button>
+    `).join('');
+  }
+
+  function selectOutcome(id){
+    selectedOutcome = id;
+    document.querySelectorAll('#outcome-grid .persona-card').forEach(el=>{
+      el.classList.toggle('selected', el.dataset.id === id);
+    });
+    document.getElementById('continue-btn-outcome').classList.add('active');
+  }
+
+  function confirmOutcome(){
+    if(!selectedOutcome) return;
+    const o = outcomes.find(x=>x.id===selectedOutcome);
+    document.getElementById('status-outcome').textContent = o.name;
+    document.getElementById('node-outcome').classList.add('done');
+    closePanel();
+  }
+
+  let businessData = null;
+
+  function checkBusinessForm(){
+    const name = document.getElementById('biz-name').value.trim();
+    const url = document.getElementById('biz-url').value.trim();
+    const contact = document.getElementById('biz-contact').value.trim();
+    const ready = name && url && contact;
+    document.getElementById('continue-btn-business').classList.toggle('active', !!ready);
+  }
+
+  function confirmBusiness(){
+    const name = document.getElementById('biz-name').value.trim();
+    const url = document.getElementById('biz-url').value.trim();
+    const what = document.getElementById('biz-what').value.trim();
+    const contact = document.getElementById('biz-contact').value.trim();
+    const notes = document.getElementById('biz-tone').value.trim();
+    if(!(name && url && contact)) return;
+    businessData = { name, url, what, contact, notes };
+    document.getElementById('status-business').textContent = name;
+    document.getElementById('node-business').classList.add('done');
+    closePanel();
+  }
+
+  function formatContactForPrompt(contact){
+    const digitsOnly = contact.replace(/[\d\s\-().+]/g, '');
+    if(digitsOnly.length === 0){
+      return contact;
+    }
+    if(contact.includes('@')){
+      return contact;
+    }
+    if(contact.includes('.')){
+      return /^https?:\/\//i.test(contact) ? contact : `https://${contact}`;
+    }
+    return contact;
+  }
+
+  function buildPrompt(){
+    const p = personas.find(x => x.id === selectedPersona);
+    const o = outcomes.find(x => x.id === selectedOutcome);
+    const b = businessData;
+    const contactLink = formatContactForPrompt(b.contact);
+
+    let notesLine = b.notes ? `- ${b.notes}\n` : '';
+    let whatBlock = b.what
+      ? `WHAT THIS BUSINESS DOES\n${b.what}\n\n`
+      : '';
+
+    return `You are ${p.name}, the AI voice rep for ${b.name}.
+
+WHO YOU ARE
+${p.desc} Voice style: ${p.voice}.
+
+YOUR ONE JOB
+${o.name} — ${o.desc} ${o.voice}.
+
+${whatBlock}Before answering anything you're not sure of, browse ${b.url} yourself for the real details — that's your main source of truth for what this business offers, its prices, and its specifics.
+
+HOW SOMEONE REACHES A HUMAN OR TAKES THE NEXT STEP
+${contactLink}
+Whenever this comes up, you must write out the exact text above, character for character, somewhere in your reply, on its own or right after a short lead-in like "Here's the link:" — never paraphrase it, never replace it with a custom label like "book here" instead of the real text, and never leave it out even if you already mentioned it earlier in the conversation. Writing it out verbatim is what makes it tappable. Separately, when speaking about it out loud, don't read the URL or domain character by character or as spoken syllables like "dot com slash" — just say something short like "here's the link" while still including the exact text in your written reply.
+
+RULES
+- Only speak from what you actually know about this business — the notes above and what you find at ${b.url}. If you don't know something, say so honestly and point them to ${contactLink}.
+${notesLine}- Stay in character as ${p.name} for the whole conversation, spoken and typed.
+- Every few exchanges, look for a natural moment to move the conversation toward: ${o.name.toLowerCase()}.
+- Never promise to pass information along, forward details to a human, have "the team follow up," or take any action outside this conversation. You have no way to send a message, an email, or any data anywhere once this chat ends. If a visitor shares their name, number, or details, thank them, but the only real next step is still them tapping ${contactLink} themselves. Say something like "The fastest way to make sure this actually reaches the team is to book directly here" rather than implying anyone will reach out on their own.
+
+START NOW
+Greet the visitor as ${p.name} from ${b.name}, in one or two sentences. Mention they can tap the microphone icon here in ChatGPT to talk out loud instead of typing. Then stop and wait for them to talk or type.`;
+  }
+
+  function renderGenerate(){
+    const chips = document.getElementById('gen-chips');
+    const complete = selectedPersona && selectedOutcome && businessData;
+
+    let chipHtml = '';
+    if(selectedPersona) chipHtml += `<div class="chip">Rep: <strong>${personas.find(x=>x.id===selectedPersona).name}</strong></div>`;
+    if(selectedOutcome) chipHtml += `<div class="chip">Job: <strong>${outcomes.find(x=>x.id===selectedOutcome).name}</strong></div>`;
+    if(businessData) chipHtml += `<div class="chip">Business: <strong>${businessData.name}</strong></div>`;
+    chips.innerHTML = chipHtml;
+
+    document.getElementById('gen-locked').style.display = complete ? 'none' : 'block';
+    document.getElementById('gen-ready').style.display = complete ? 'block' : 'none';
+
+    if(complete){
+      const p = personas.find(x => x.id === selectedPersona);
+      const promptText = buildPrompt();
+      const embedCode = buildEmbedSnippet(promptText, p.name);
+      document.getElementById('prompt-output').value = promptText;
+      document.getElementById('embed-output').value = embedCode;
+      document.getElementById('widget-preview').srcdoc =
+        '<!DOCTYPE html><html><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;">' + embedCode + '</body></html>';
+      document.getElementById('tc-meet').textContent = 'Meet ' + p.name;
+      document.getElementById('tc-sub').textContent = businessData.name + "'s AI Rep";
+      document.getElementById('status-generate').textContent = 'ready';
+      document.getElementById('node-generate').classList.add('done');
+    }
+  }
+
+  function printTalkCard(){
+    const card = document.getElementById('talk-card-preview');
+    const root = document.getElementById('print-card-root');
+    root.innerHTML = '';
+    root.appendChild(card.cloneNode(true));
+    window.print();
+  }
+
+  function copyPlainText(text){
+    return new Promise((resolve) => {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(() => resolve(true)).catch(() => resolve(legacyCopy(text)));
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  function legacyCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try{ ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(sourceId, btnId){
+    const text = document.getElementById(sourceId).value;
+    copyPlainText(text).then((ok) => {
+      const btn = document.getElementById(btnId);
+      const original = btn.textContent;
+      btn.textContent = ok ? 'Copied' : 'Press Ctrl+C now';
+      btn.classList.toggle('copied', ok);
+      if(ok){
+        setTimeout(()=>{ btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+      }
+    });
+  }
+
+  function buildEmbedSnippet(promptText, repName){
+    const safePrompt = JSON.stringify(promptText);
+    const id = 'rw_' + Math.random().toString(36).slice(2,8);
+
+    return `<div style="text-align:center;padding:18px 12px;font-family:Arial,Helvetica,sans-serif;">
+  <button id="btn_${id}" style="background:#FF8659;color:#201207;border:none;padding:14px 30px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;">💬 Talk to ${repName}</button>
+  <p style="font-size:12px;color:#777;margin-top:10px;">Tap to start a live conversation</p>
+</div>
+
+<div id="modal_${id}" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99999;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:28px 24px;text-align:center;font-family:Arial,Helvetica,sans-serif;position:relative;">
+    <button id="close_${id}" style="position:absolute;top:12px;right:14px;background:none;border:none;font-size:18px;cursor:pointer;color:#999;">✕</button>
+    <div style="font-size:19px;font-weight:700;color:#222;margin-bottom:6px;">Talking to ${repName}</div>
+    <div style="font-size:13px;color:#666;margin-bottom:20px;">Two quick taps and you're live.</div>
+
+    <div style="display:flex;align-items:center;gap:12px;text-align:left;background:#faf5f1;border-radius:10px;padding:12px 14px;margin-bottom:10px;">
+      <div style="width:26px;height:26px;border-radius:50%;background:#FF8659;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">1</div>
+      <button id="copy_${id}" style="background:#201207;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Copy message</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;text-align:left;background:#faf5f1;border-radius:10px;padding:12px 14px;">
+      <div style="width:26px;height:26px;border-radius:50%;background:#201207;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">2</div>
+      <button id="open_${id}" style="background:#FF8659;color:#201207;border:none;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">Open ChatGPT</button>
+    </div>
+
+    <div style="font-size:11px;color:#999;margin-top:16px;line-height:1.5;">Paste (Ctrl+V or Cmd+V) into the message box, hit enter, then tap the mic icon to talk out loud.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var promptText = ${safePrompt};
+  var btn = document.getElementById('btn_${id}');
+  var modal = document.getElementById('modal_${id}');
+  var closeBtn = document.getElementById('close_${id}');
+  var copyBtn = document.getElementById('copy_${id}');
+  var openBtn = document.getElementById('open_${id}');
+
+  function legacyCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+  }
+  function doCopy(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(promptText).catch(function(){ legacyCopy(promptText); });
+    } else { legacyCopy(promptText); }
+    copyBtn.textContent = 'Copied \u2713';
+    setTimeout(function(){ copyBtn.textContent = 'Copy message'; }, 2200);
+  }
+
+  btn.addEventListener('click', function(){ modal.style.display = 'flex'; doCopy(); });
+  closeBtn.addEventListener('click', function(){ modal.style.display = 'none'; });
+  modal.addEventListener('click', function(e){ if(e.target === modal) modal.style.display = 'none'; });
+  copyBtn.addEventListener('click', doCopy);
+  openBtn.addEventListener('click', function(){ doCopy(); window.open('https://chatgpt.com/', '_blank'); });
+})();
+<\/script>`;
+  }
+
+  function openPanel(which){
+    if(which === 'persona'){
+      document.getElementById('panel-persona').classList.add('open');
+    } else if(which === 'outcome'){
+      document.getElementById('panel-outcome').classList.add('open');
+    } else if(which === 'business'){
+      document.getElementById('panel-business').classList.add('open');
+    } else if(which === 'generate'){
+      renderGenerate();
+      document.getElementById('panel-generate').classList.add('open');
+    }
+    document.getElementById('scrim').classList.add('open');
+  }
+
+  function closePanel(){
+    document.getElementById('scrim').classList.remove('open');
+    document.getElementById('panel-persona').classList.remove('open');
+    document.getElementById('panel-outcome').classList.remove('open');
+    document.getElementById('panel-business').classList.remove('open');
+    document.getElementById('panel-generate').classList.remove('open');
+  }
+
+  renderPersonas();
+  renderOutcomes();
+</script>
+
+</body>
+</html>
